@@ -12,7 +12,7 @@ DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%SZ" }}
 DTSTART;TZID=Etc/GMT{{ tz }}:{{ conf.abstract_deadline | date: "%Y%m%dT%H%M%S" }}
 {% else %}
 DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%SZ" }}
-DTSTART;TZID={{ conf.timezone }}:{{ conf.abstract_deadline | date: "%Y%m%dT%H%M%S" }}
+DTSTART;TZID={{ conf.timezone | default: "Etc/GMT+12" }}:{{ conf.abstract_deadline | date: "%Y%m%dT%H%M%S" }}
 {% endif %}END:VEVENT{% endif %}
 {% if conf.deadline.first %}
 {% assign deadlines = conf.deadline %}
@@ -29,7 +29,7 @@ DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%SZ" }}
 DTSTART;TZID=Etc/GMT{{ tz }}:{{ deadline | date: "%Y%m%dT%H%M%S" }}
 {% else %}
 DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%SZ" }}
-DTSTART;TZID={{ conf.timezone }}:{{ deadline | date: "%Y%m%dT%H%M%S" }}
+DTSTART;TZID={{ conf.timezone | default: "Etc/GMT+12" }}:{{ deadline | date: "%Y%m%dT%H%M%S" }}
 {% endif %}END:VEVENT
 {% endif %}
 {% endfor %}
